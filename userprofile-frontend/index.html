@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialFeed</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="app-header">
+        <div class="search-wrapper">
+            <input type="text" id="search-input" placeholder="Search users..." />
+            <div id="search-results"></div>
+        </div>
+        <button type="button" id="home-button">Home</button>
+        <button type="button" id="new-post-button">+ New Post</button>
+        <button type="button" id="register-button">Register</button>
+    </div>
+
+    <div id="register-form">
+        <input type="text" id="reg-name" placeholder="Name" maxlength="100" />
+        <input type="text" id="reg-username" placeholder="Username" maxlength="50" />
+        <input type="email" id="reg-email" placeholder="Email" maxlength="100" />
+        <textarea id="reg-bio" placeholder="Bio (optional)" maxlength="300"></textarea>
+        <div id="register-message" class="post-message"></div>
+        <button type="button" id="submit-register">Register</button>
+    </div>
+
+    <div id="post-form">
+        <input type="text" id="post-email" placeholder="Email" />
+        <input type="text" id="post-title" placeholder="Title" maxlength="150" />
+        <span id="title-counter" class="char-counter">0 / 150</span>
+        <textarea id="post-body" placeholder="Body" maxlength="5000"></textarea>
+        <span id="body-counter" class="char-counter">0 / 5000</span>
+        <input type="text" id="post-tags" placeholder="Tags (comma separated)" />
+        <div id="post-message" class="post-message"></div>
+        <button type="button" id="submit-post">Submit</button>
+    </div>
+
+    <div class="container">
+
+        <!-- Feed / Tag view -->
+        <div class="feed-view">
+            <h1 id="feed-title">Global Feed</h1>
+            <div id="feed-posts"></div>
+            <p id="feed-loader" class="loading-indicator hidden">Loading...</p>
+        </div>
+
+        <!-- Profile view -->
+        <div class="profile">
+            <p id="profile-loading" class="loading-indicator">Loading profile...</p>
+            <div id="profile-not-found" class="profile-not-found-box">
+                <p class="empty-state">User not found</p>
+                <button type="button" id="profile-register-btn">Register</button>
+            </div>
+
+            <div id="profile-content">
+                <img id="profile-image" class="profile-picture" src="" alt="Avatar of user">
+                <section class="user-details">
+                    <h2 class="full-name"></h2>
+                    <div class="personal-info">
+                        <div id="username" class="info-field">
+                            <h4 class="label"><strong>Username:</strong></h4>
+                            <h4 id="username-content" class="label-content"></h4>
+                        </div>
+                        <div id="Email" class="info-field">
+                            <h4 class="label"><strong>Email:</strong></h4>
+                            <h4 id="email-content" class="label-content"></h4>
+                        </div>
+                        <div id="Bio" class="info-field">
+                            <h4 class="label"><strong>Bio:</strong></h4>
+                            <h4 id="bio-content" class="label-content"></h4>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="user-posts">
+                    <h2>Posts</h2>
+                    <div class="posts-list">
+                        <!-- Posts will be dynamically inserted here -->
+                    </div>
+                    <p id="profile-loader" class="loading-indicator hidden">Loading...</p>
+                </section>
+            </div>
+        </div>
+
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
